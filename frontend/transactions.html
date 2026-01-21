@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>L & G Finanças | Transações</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="transactions.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Menu Hamburger -->
+<button class="menu-toggle" id="menuToggle">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <i class="fas fa-chart-line"></i>
+      <h2>L & G <span>Finanças</span></h2>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-link">
+        <i class="fas fa-chart-bar"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="transactions.html" class="nav-link active">
+        <i class="fas fa-exchange-alt"></i>
+        <span>Transações</span>
+      </a>
+      <a href="goals.html" class="nav-link">
+        <i class="fas fa-bullseye"></i>
+        <span>Metas</span>
+      </a>
+      <a href="reports.html" class="nav-link">
+        <i class="fa-solid fa-file-invoice"></i>
+        <span>Relatórios</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="themeToggle" class="theme-btn">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button id="logout" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main class="content" id="content">
+    <header class="main-header">
+      <div class="header-left">
+        <h1>Transações</h1>
+        <p class="subtitle">Gerencie suas receitas e despesas</p>
+      </div>
+      
+      <div class="header-actions">
+        <div class="date-display">
+          <i class="far fa-calendar"></i>
+          <span id="currentDate"></span>
+        </div>
+        <button class="filter-btn" id="filterToggle">
+          <i class="fas fa-filter"></i>
+          <span>Filtrar</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-summary">
+      <div class="stat-card">
+        <div class="stat-header">
+          <h3>Total Receitas</h3>
+          <i class="fas fa-arrow-down"></i>
+        </div>
+        <p class="stat-value income" id="totalIncome">R$ 0,00</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <h3>Total Despesas</h3>
+          <i class="fas fa-arrow-up"></i>
+        </div>
+        <p class="stat-value expense" id="totalExpense">R$ 0,00</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <h3>Saldo do Mês</h3>
+          <i class="fas fa-wallet"></i>
+        </div>
+        <p class="stat-value" id="monthBalance">R$ 0,00</p>
+      </div>
+    </section>
+
+    <!-- Filtros (inicialmente ocultos) -->
+    <div class="filters-container" id="filtersContainer">
+      <div class="filters-card">
+        <h3><i class="fas fa-filter"></i> Filtrar Transações</h3>
+        <div class="filters-grid">
+          <div class="filter-group">
+            <label>Tipo</label>
+            <select id="filterType">
+              <option value="all">Todos</option>
+              <option value="receita">Receitas</option>
+              <option value="despesa">Despesas</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Categoria</label>
+            <select id="filterCategory">
+              <option value="all">Todas</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Moradia">Moradia</option>
+              <option value="Lazer">Lazer</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Educação">Educação</option>
+              <option value="Salário">Salário</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Período</label>
+            <select id="filterPeriod">
+              <option value="all">Todo o período</option>
+              <option value="today">Hoje</option>
+              <option value="week">Esta semana</option>
+              <option value="month" selected>Este mês</option>
+              <option value="year">Este ano</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Ordenar por</label>
+            <select id="filterSort">
+              <option value="date_desc">Mais recente</option>
+              <option value="date_asc">Mais antigo</option>
+              <option value="value_desc">Maior valor</option>
+              <option value="value_asc">Menor valor</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="clear-filters" onclick="clearFilters()">Limpar filtros</button>
+          <button class="apply-filters" onclick="applyFilters()">Aplicar</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="form-section">
+      <div class="form-card">
+        <h3><i class="fas fa-plus-circle"></i> Nova Transação</h3>
+        <form id="transactionForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="type">Tipo</label>
+              <div class="type-selector">
+                <button type="button" class="type-btn active" data-type="receita">
+                  <i class="fas fa-arrow-down"></i>
+                  Receita
+                </button>
+                <button type="button" class="type-btn" data-type="despesa">
+                  <i class="fas fa-arrow-up"></i>
+                  Despesa
+                </button>
+              </div>
+              <input type="hidden" id="type" value="receita" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="category">Categoria</label>
+              <select id="category" required>
+                <option value="">Selecione uma categoria</option>
+                <optgroup label="Receitas">
+                  <option value="Salário">Salário</option>
+                  <option value="Freelance">Freelance</option>
+                  <option value="Investimentos">Investimentos</option>
+                  <option value="Presente">Presente</option>
+                  <option value="Outro">Outro</option>
+                </optgroup>
+                <optgroup label="Despesas">
+                  <option value="Alimentação">Alimentação</option>
+                  <option value="Transporte">Transporte</option>
+                  <option value="Moradia">Moradia</option>
+                  <option value="Lazer">Lazer</option>
+                  <option value="Saúde">Saúde</option>
+                  <option value="Educação">Educação</option>
+                  <option value="Compras">Compras</option>
+                  <option value="Outro">Outro</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="value">Valor</label>
+              <div class="input-with-icon">
+                <i class="fas fa-dollar-sign"></i>
+                <input type="number" id="value" placeholder="0,00" step="0.01" min="0.01" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="date">Data</label>
+              <input type="date" id="date" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Descrição</label>
+            <input type="text" id="description" placeholder="Adicione uma descrição...">
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-check"></i>
+            Salvar Transação
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="transactions-section">
+      <div class="section-header">
+        <h2>Histórico de Transações</h2>
+        <div class="transactions-info">
+          <span id="transactionsCount">0 transações</span>
+        </div>
+      </div>
+
+      <div class="transactions-container" id="transactionsContainer">
+        <!-- Transações serão carregadas aqui -->
+        <div class="empty-state">
+          <i class="fas fa-exchange-alt"></i>
+          <h3>Nenhuma transação registrada</h3>
+          <p>Comece registrando sua primeira transação</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="transactions.js"></script>
+</body>
+</html>
