@@ -377,3 +377,11 @@ body {
 .login-box {
   animation: slideIn 0.5s ease;
 }
+.hide {
+  display: none !important;
+}
+
+/* Animações suaves para transições */
+.input-group {
+  transition: all 0.3s ease;
+}

@@ -46,18 +46,31 @@ themeToggle.onclick = () => {
 toggleMode.addEventListener("click", () => {
   isLogin = !isLogin;
   
-  // Mostrar/ocultar campos
-  nameGroup.classList.toggle("hide", isLogin);
-  rememberGroup.classList.toggle("hide", !isLogin);
+  // Mostrar/ocultar campos com animação
+  const nameGroup = document.getElementById("nameGroup");
+  const rememberGroup = document.getElementById("rememberGroup");
   
-  // Atualizar textos
   if (isLogin) {
+    // Modo Login - esconder nome
+    nameGroup.style.display = "none";
+    nameGroup.classList.add("hide");
+    rememberGroup.style.display = "flex";
+    rememberGroup.classList.remove("hide");
+    
+    // Atualizar textos
     formTitle.textContent = "Bem-vindo";
     formSubtitle.textContent = "Entre na sua conta";
     toggleText.textContent = "Não tem uma conta?";
     toggleTextAction.textContent = "Criar conta";
     submitText.textContent = "Entrar";
   } else {
+    // Modo Registro - mostrar nome
+    nameGroup.style.display = "block";
+    nameGroup.classList.remove("hide");
+    rememberGroup.style.display = "none";
+    rememberGroup.classList.add("hide");
+    
+    // Atualizar textos
     formTitle.textContent = "Criar conta";
     formSubtitle.textContent = "Comece sua jornada financeira";
     toggleText.textContent = "Já tem uma conta?";

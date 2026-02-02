@@ -593,6 +593,7 @@ body {
 
 .menu-toggle i {
   font-size: 20px;
+   opacity: 0.8; 
 }
 
 /* Sidebar */
@@ -673,3 +674,14 @@ body {
     width: 280px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
